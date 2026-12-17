@@ -1,9 +1,11 @@
 from src.models.personagem import Personagem
 
 class Jogador:
-    def __init__(self, nick: str, personagem: Personagem):
+    def __init__(self, nick: str, data_nascimento: str, personagem: Personagem, senha: str):
         self.nick = nick
+        self.data_nascimento = data_nascimento
         self._personagem = personagem
+        self.senha = senha
 
     @property
     def personagem(self):

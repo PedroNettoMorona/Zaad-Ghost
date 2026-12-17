@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from typing import Callable
 from random import random
 
 class Personagem(ABC):
@@ -26,6 +27,12 @@ class Personagem(ABC):
         return dano
 
     @abstractmethod
+    def acoes_disponiveis(self) -> dict:
+        pass
+    
+    def escolha_ataque(self) -> Callable:
+        pass
+
     def calcular_dano(self) -> int:
         pass
 
@@ -43,43 +50,4 @@ class Personagem(ABC):
     def esta_vivo(self) -> bool:
         return self._hp > 0
 
-class Guerreiro(Personagem):
-    def __init__(self, nome: str):
-        super().__init__(nome=nome, ataque=10, hp_max=120, speed=35, defesa=60, taxa_crit=25)
-        
-    def calcular_dano(self) -> int:
-        return self.aplicar_critico(self.ataque)
-
-    def defender(self) -> int:
-        return self.defesa + 25
-
-
-class Mago(Personagem):
-    def __init__(self, nome: str):
-        super().__init__(nome=nome, ataque=12, hp_max=80, speed=65, defesa=30, taxa_crit=10)
-
-    def calcular_dano(self) -> int:
-        forca = self.aplicar_critico(self.ataque)
-        if self.hp == self.hp_max:
-            forca *= 1.3
-        return int(forca)
-        
-    def defender(self) -> int:
-        return self.defesa + 10
-
-
-class Druida(Personagem):
-    def __init__(self, nome: str):
-        super().__init__(nome=nome, ataque=9, hp_max=105, speed=55, defesa=40, taxa_crit=10)
-
-    def calcular_dano(self) -> int:
-        return self.aplicar_critico(self.ataque)
-
-    def atacar(self, enemy) -> int:
-        if random() * 100 < 20:
-            super().heal(int(self.ataque * 0.75))
-        return super().atacar(enemy)
-
-    def defender(self) -> int:
-        return self.defesa + 20
 

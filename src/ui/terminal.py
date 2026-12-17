@@ -1,0 +1,27 @@
+from rich.panel import Panel
+from rich import print
+from rich.prompt import Prompt
+from src.models.jogador import *
+from src.models.heroi import Heroi
+
+def escolha_personagem() -> Personagem:
+    classes = {cls.__name__: cls for cls in Heroi.__subclasses__()}
+
+    lista_personagens = "\n".join(classes.keys())
+    painel_personagens = Panel(f"{lista_personagens}", title=f"Personagens disponíveis", expand=False, style="dark_blue")
+    print(painel_personagens)
+
+    nome_personagem = Prompt.ask("Nome do seu personagem")
+    while(True):
+        escolha = Prompt.ask("[blue]Escolha seu personagem[/]").capitalize()
+        if escolha in classes:
+            return classes[escolha](nome=nome_personagem)
+        print("[red]Opção inválida![/]")
+
+def entrada_dados_jogador() -> Jogador:
+    nick = Prompt.ask("[blue]Informe o seu nick[/]")
+    data_nascimento = Prompt.ask("[blue]Informe sua data de nascimento (DD/MM/AAA)[/]")
+    senha = Prompt.ask("[blue]Informe sua senha[/]", password=True)
+    personagem = escolha_personagem()
+
+    return Jogador(nick=nick, data_nascimento=data_nascimento, personagem=personagem, senha=senha)
