@@ -1,16 +1,18 @@
 from src.models.personagem import Personagem
 from src.models.heroi import *
 from src.models.monstro import *
-from rich.prompt import Prompt
+from src.ui.terminal import status_batalha
 from random import choice
 from typing import Callable
+from rich.prompt import Prompt
 from rich import print
+from rich.panel import Panel
 
 class Batalha:
     def __init__(self, heroi: Personagem, inimigo: Personagem):
         self.heroi = heroi
         self.inimigo = inimigo
-        self.turno = 1
+        self.turno = 0
         self.vencedor = None
 
     def definir_prioridade(self) -> list:
@@ -30,6 +32,10 @@ class Batalha:
 
     def iniciar(self):
         while self.heroi.esta_vivo and self.inimigo.esta_vivo:
+            self.turno += 1
+            
+            status_batalha(self.turno, self.heroi, self.inimigo)
+            
             primeiro = self.definir_prioridade()[0]
             segundo = self.definir_prioridade()[1]
 
@@ -39,4 +45,11 @@ class Batalha:
                 acao_segundo = segundo.escolha_ataque(primeiro)
                 self.execucao_ataque(acao_segundo)
 
-            print(f"[green]{self.heroi.nome}: {self.heroi.hp} hp[/] | [orange1]{self.inimigo.nome}: {self.inimigo.hp} hp[/]")
+            
+
+        if self.heroi.esta_vivo:
+            self.vencedor = self.heroi
+        else:
+            self.vencedor = self.inimigo
+
+        print(f"[blue]Após o {self.turno}° turno {self.vencedor.nome} vence a batalha![/]")

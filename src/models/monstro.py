@@ -25,23 +25,25 @@ class Aranha(Monstro):
     def slow_enemy(self, value: int, enemy: Personagem):
         enemy.speed = max(1, enemy.speed - value)
 
-    def calcular_dano(self) -> int:
-        return self.aplicar_critico(self.ataque)
+    def calcular_dano_individual(self, defesa_inimigo: float) -> int:
+        dano_final = super().calcular_dano(defesa_inimigo)
+        return self.aplicar_critico(dano_final)
 
     def atacar(self, enemy):
         self.slow_enemy(5, enemy)
 
         return super().atacar(enemy)
 
-    def defender(self) -> int:
+    def defender_individual(self) -> int:
         return self.defesa + 10
 
 class Zumbi(Monstro):
     def __init__(self):
         super().__init__(nome="Untoter", ataque=8, hp_max=65, speed=20, defesa=40, taxa_crit=5)
 
-    def calcular_dano(self) -> int:
-        return self.aplicar_critico(self.ataque)
+    def calcular_dano_individual(self, defesa_inimigo: float) -> int:
+        dano_final = super().calcular_dano(defesa_inimigo)
+        return self.aplicar_critico(dano_final)
 
-    def defender(self) -> int:
+    def defender_individual(self) -> int:
         return self.defesa + 20

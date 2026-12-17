@@ -11,7 +11,7 @@ def escolha_personagem() -> Personagem:
     painel_personagens = Panel(f"{lista_personagens}", title=f"Personagens disponíveis", expand=False, style="dark_blue")
     print(painel_personagens)
 
-    nome_personagem = Prompt.ask("Nome do seu personagem")
+    nome_personagem = Prompt.ask("[blue]Nome do seu personagem[/]")
     while(True):
         escolha = Prompt.ask("[blue]Escolha seu personagem[/]").capitalize()
         if escolha in classes:
@@ -25,3 +25,14 @@ def entrada_dados_jogador() -> Jogador:
     personagem = escolha_personagem()
 
     return Jogador(nick=nick, data_nascimento=data_nascimento, personagem=personagem, senha=senha)
+
+def status_batalha(turno: int, heroi: Personagem, inimigo: Personagem):
+    print(f"[blue]{turno}° turno[/]")
+                
+    heroi_panel = Panel(f"hp {heroi.hp}/{heroi.hp_max}", title=f"{heroi.nome}", style="dark_blue", expand=False)
+
+    inimigo_panel = Panel(f"hp {inimigo.hp}/{inimigo.hp_max}", title=f"{inimigo.nome}", style="dark_red", expand=False)
+
+    print(heroi_panel)
+    print(inimigo_panel)
+    
