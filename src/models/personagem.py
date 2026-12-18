@@ -2,6 +2,15 @@ from abc import ABC, abstractmethod
 from typing import Callable
 from random import random
 from math import ceil
+from dataclasses import dataclass
+
+@dataclass
+class ResultadoAcao:
+    valor: int
+    mensagem: str
+
+    def __str__(self):
+        return self.mensagem
 
 class Personagem(ABC):
     def __init__(self, nome: str, ataque: int, hp_max: int, speed: int, defesa: int, taxa_crit: int):
@@ -17,7 +26,7 @@ class Personagem(ABC):
     def atacar(self, enemy: "Personagem") -> int:
         defesa_inimigo = enemy.defesa
         if enemy.defendendo:
-            defesa_inimigo = enemy.defender()
+            defesa_inimigo = enemy.defender().valor
             enemy.defendendo = False
         defesa_inimigo = min(80, defesa_inimigo)
         defesa_inimigo /= 100
@@ -25,10 +34,19 @@ class Personagem(ABC):
         dano_final = self.calcular_dano_individual(defesa_inimigo)
         
         enemy.hp -= dano_final
-        return dano_final
+
+        return ResultadoAcao(
+            dano_final,
+            f"[green]{self.nome}[/] [blue]usou ataque em[/] [orange1]{enemy.nome}[/] [blue]e causou[/] [green]{dano_final}[/] [blue]de dano.[/] "
+            )
 
     def heal(self, cura: int):
         self.hp += cura
+
+        return ResultadoAcao(
+            cura,
+            f"[green]{self.nome}[/] [blue]curou[/] [green]{cura}[/] [blue]de HP.[/]"
+        )
 
     def aplicar_critico(self, dano: int) -> int:
         if random() * 100 < self.taxa_crit:
@@ -42,8 +60,10 @@ class Personagem(ABC):
 
     def defender(self) -> int:
         self.defendendo = True
-        return self.defender_individual()
-
+        return ResultadoAcao(
+            self.defender_individual(),
+            f"[green]{self.nome}[/] [blue]se defendeu do ataque.[/]"
+        )
     @abstractmethod
     def acoes_disponiveis(self) -> dict:
         pass

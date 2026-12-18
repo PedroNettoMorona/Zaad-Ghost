@@ -1,8 +1,8 @@
 from src.models.personagem import Personagem
+from src.ui.prompts import MeuPrompt
 from typing import Callable
 from rich.prompt import Prompt
 from random import random
-from math import ceil
 
 class Heroi(Personagem):
     def __init__(self, nome: str, ataque: int, hp_max: int, speed: int, defesa: int, taxa_crit: int):
@@ -17,7 +17,7 @@ class Heroi(Personagem):
 
     def escolha_ataque(self, inimigo: "Personagem") -> Callable:
         lista_acoes = self.acoes_disponiveis(inimigo)
-        escolha = Prompt.ask("Ação", choices=list(lista_acoes.keys()))
+        escolha = MeuPrompt.ask("Ação", choices=list(lista_acoes.keys()))
 
         return lista_acoes[escolha]
 

@@ -28,7 +28,8 @@ class Batalha:
         return lista_prioridade
 
     def execucao_ataque(self, acao: Callable):
-        acao()
+        resultado = acao()
+        print(f"{resultado}\n")
 
     def iniciar(self):
         while self.heroi.esta_vivo and self.inimigo.esta_vivo:
@@ -40,16 +41,16 @@ class Batalha:
             segundo = self.definir_prioridade()[1]
 
             acao_primeiro = primeiro.escolha_ataque(segundo)
+            
+            acao_segundo = segundo.escolha_ataque(primeiro)
+
             self.execucao_ataque(acao_primeiro)
             if segundo.esta_vivo:
-                acao_segundo = segundo.escolha_ataque(primeiro)
-                self.execucao_ataque(acao_segundo)
-
-            
+                self.execucao_ataque(acao_segundo)       
 
         if self.heroi.esta_vivo:
             self.vencedor = self.heroi
         else:
             self.vencedor = self.inimigo
 
-        print(f"[blue]Após o {self.turno}° turno {self.vencedor.nome} vence a batalha![/]")
+        print(f"[blue]Após o {self.turno}° turno [green]{self.vencedor.nome}[/] vence a batalha![/]")
