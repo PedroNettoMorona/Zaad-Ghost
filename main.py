@@ -9,4 +9,4 @@ inimigo1 = Aranha()
 
 b1 = Batalha(player1.personagem, inimigo1)
 
-b1.iniciar()
+b1.iniciar_infinity()

@@ -26,12 +26,28 @@ def entrada_dados_jogador() -> Jogador:
 
     return Jogador(nick=nick, data_nascimento=data_nascimento, personagem=personagem, senha=senha)
 
+def barra_hp(hp: int, hp_max: int, largura: int =20) -> str:
+    if hp_max != 0:
+        proporcao = hp / hp_max
+        vida_restante = int(largura * proporcao)
+        vida_perdida = int(largura - vida_restante)
+        cor = ""
+        if proporcao >= 0.5:
+            cor = "[green]"
+        elif 0.5 > proporcao > 0.2:
+            cor = "[yellow]"
+        else:
+            cor = "[red]"
+
+        barra_de_hp = (f"{cor}█[/]" * vida_restante) + (f"[gray]░[/]" * vida_perdida)
+        return barra_de_hp
+
 def status_batalha(turno: int, heroi: Personagem, inimigo: Personagem):
     print(f"[blue]{turno}° turno[/]")
                 
-    heroi_panel = Panel(f"hp {heroi.hp}/{heroi.hp_max}", title=f"{heroi.nome}", style="dark_blue", expand=False)
+    heroi_panel = Panel(f"hp {heroi.hp}/{heroi.hp_max}\n{barra_hp(heroi.hp, heroi.hp_max)}", title=f"{heroi.nome}", style="dark_blue", expand=False)
 
-    inimigo_panel = Panel(f"hp {inimigo.hp}/{inimigo.hp_max}", title=f"{inimigo.nome}", style="dark_red", expand=False)
+    inimigo_panel = Panel(f"hp {inimigo.hp}/{inimigo.hp_max}\n{barra_hp(inimigo.hp, inimigo.hp_max)}", title=f"{inimigo.nome}", style="dark_red", expand=False)
 
     print(heroi_panel)
     print(inimigo_panel)

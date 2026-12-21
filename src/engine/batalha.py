@@ -12,6 +12,7 @@ class Batalha:
     def __init__(self, heroi: Personagem, inimigo: Personagem):
         self.heroi = heroi
         self.inimigo = inimigo
+        self.onda = 0
         self.turno = 0
         self.vencedor = None
 
@@ -31,7 +32,7 @@ class Batalha:
         resultado = acao()
         print(f"{resultado}\n")
 
-    def iniciar(self):
+    def iniciar_individual(self):
         while self.heroi.esta_vivo and self.inimigo.esta_vivo:
             self.turno += 1
             
@@ -54,3 +55,20 @@ class Batalha:
             self.vencedor = self.inimigo
 
         print(f"[blue]Após o {self.turno}° turno [green]{self.vencedor.nome}[/] vence a batalha![/]")
+
+    def iniciar_infinity(self):
+
+        while self.heroi.esta_vivo:
+            self.onda += 1
+
+            proximo_monstro = choice(Monstro.__subclasses__())()
+
+            proxima_batalha = Batalha(self.heroi, proximo_monstro)
+            proxima_batalha.iniciar_individual()
+
+            if self.heroi.esta_vivo:
+                self.heroi.heal(5)
+
+        print(f"[blue]Parabéns você chegou até a onda [green]{self.onda}[/].[/]")
+
+            
