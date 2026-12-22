@@ -23,6 +23,16 @@ class Personagem(ABC):
         self.taxa_crit = taxa_crit
         self.defendendo = False
 
+    def aplicar_critico(self, dano: int) -> int:
+        if random() * 100 < self.taxa_crit:
+            return int(dano * 1.5)
+        return int(dano)
+
+    def calcular_dano(self, defesa_inimigo: float) -> int:
+        dano_final = self.ataque * (1 - defesa_inimigo)
+
+        return ceil(dano_final)
+
     def atacar(self, enemy: "Personagem") -> int:
         defesa_inimigo = enemy.defesa
         if enemy.defendendo:
@@ -48,22 +58,13 @@ class Personagem(ABC):
             f"[green]{self.nome}[/] [blue]curou[/] [green]{cura}[/] [blue]de HP.[/]"
         )
 
-    def aplicar_critico(self, dano: int) -> int:
-        if random() * 100 < self.taxa_crit:
-            return int(dano * 1.5)
-        return int(dano)
-
-    def calcular_dano(self, defesa_inimigo: float) -> int:
-        dano_final = self.ataque * (1 - defesa_inimigo)
-
-        return ceil(dano_final)
-
     def defender(self) -> int:
         self.defendendo = True
         return ResultadoAcao(
             self.defender_individual(),
             f"[green]{self.nome}[/] [blue]se defendeu do ataque.[/]"
         )
+    
     @abstractmethod
     def acoes_disponiveis(self) -> dict:
         pass

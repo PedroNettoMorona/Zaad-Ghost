@@ -18,6 +18,7 @@ class Monstro(Personagem):
         escolha = choice(list(lista_acoes.values()))
 
         return escolha
+    
 class Aranha(Monstro):
     def __init__(self):
         super().__init__(nome="Spinne", ataque=5, hp_max=30, speed=70, defesa=30, taxa_crit=5)

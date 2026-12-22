@@ -9,9 +9,9 @@ from rich import print
 from rich.panel import Panel
 
 class Batalha:
-    def __init__(self, heroi: Personagem, inimigo: Personagem):
+    def __init__(self, heroi: Personagem, inimigo: Personagem = None):
         self.heroi = heroi
-        self.inimigo = inimigo
+        self.inimigo = inimigo if inimigo is not None else choice(Monstro.__subclasses__())()
         self.onda = 0
         self.turno = 0
         self.vencedor = None
@@ -30,7 +30,7 @@ class Batalha:
 
     def execucao_ataque(self, acao: Callable):
         resultado = acao()
-        print(f"{resultado}\n")
+        print(f"\n{resultado}")
 
     def iniciar_individual(self):
         while self.heroi.esta_vivo and self.inimigo.esta_vivo:
@@ -54,21 +54,20 @@ class Batalha:
         else:
             self.vencedor = self.inimigo
 
-        print(f"[blue]Após o {self.turno}° turno [green]{self.vencedor.nome}[/] vence a batalha![/]")
+        print(f"\n[blue]Após o {self.turno}° turno [green]{self.vencedor.nome}[/] vence a batalha![/]")
 
     def iniciar_infinity(self):
 
         while self.heroi.esta_vivo:
             self.onda += 1
 
-            proximo_monstro = choice(Monstro.__subclasses__())()
-
-            proxima_batalha = Batalha(self.heroi, proximo_monstro)
+            proxima_batalha = Batalha(self.heroi)
+            print(f"\n[blue]ONDA {self.onda}[/]")
             proxima_batalha.iniciar_individual()
 
             if self.heroi.esta_vivo:
                 self.heroi.heal(5)
 
-        print(f"[blue]Parabéns você chegou até a onda [green]{self.onda}[/].[/]")
+        print(f"\n[blue]Parabéns você chegou até a onda [green]{self.onda}[/].[/]")
 
             
