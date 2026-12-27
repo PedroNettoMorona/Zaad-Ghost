@@ -4,6 +4,8 @@ from rich.prompt import Prompt
 from datetime import datetime
 from src.models.jogador import *
 from src.models.heroi import Heroi
+from src.services.validador import *
+from src.services.criptografia import *
 
 def escolha_personagem() -> Personagem:
     classes = {cls.__name__: cls for cls in Heroi.__subclasses__()}
@@ -22,23 +24,30 @@ def escolha_personagem() -> Personagem:
 def entrada_dados_jogador() -> Jogador:
     while True:
         nick = Prompt.ask("[blue]Informe o seu nick[/]").strip()
-        if len(nick) >= 3:
-            break
-    while True:
-        data_nascimento = Prompt.ask("[blue]Informe sua data de nascimento (DD/MM/AAA)[/]")
-        try: 
-            data_nascimento = datetime.strptime(data_nascimento, "%d/%m/%Y")
-            data_atual = datetime.today()
 
-            idade = data_atual.year - data_nascimento.year - ((data_atual.month, data_atual.day) < (data_nascimento.month, data_nascimento.day))
-    
-            if idade >= 6:
+        if Validador.validar_nick(nick):
+            break
+        else:
+            print(f"[red]Nick {nick} inválido![/]")
+
+    while True:
+        data_nascimento = Prompt.ask("[blue]Informe sua data de nascimento (DD/MM/AAA)[/]").strip()
+        try:
+            if Validador.validar_data(data_nascimento):
                 break
         except ValueError as error:
             print(error)
 
+    while True:
+        senha = Prompt.ask("[blue]Informe sua senha[/]", password=True).strip()
 
-    senha = Prompt.ask("[blue]Informe sua senha[/]", password=True)
+        if Validador.validar_senha(senha):
+            senha = criptografia_argon2(senha)
+            break
+        else:
+            print(f"[red]A senha {senha} é inválida![/]")
+    print(senha)
+
     personagem = escolha_personagem()
 
     return Jogador(nick=nick, data_nascimento=data_nascimento, personagem=personagem, senha=senha)
