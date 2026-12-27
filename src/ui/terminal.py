@@ -6,6 +6,7 @@ from src.models.jogador import *
 from src.models.heroi import Heroi
 from src.services.validador import *
 from src.services.criptografia import *
+from src.data.database import *
 
 def escolha_personagem() -> Personagem:
     classes = {cls.__name__: cls for cls in Heroi.__subclasses__()}
@@ -25,10 +26,10 @@ def entrada_dados_jogador() -> Jogador:
     while True:
         nick = Prompt.ask("[blue]Informe o seu nick[/]").strip()
 
-        if Validador.validar_nick(nick):
+        if Validador.validar_nick(nick) and not nick_existente(nick):
             break
         else:
-            print(f"[red]Nick {nick} inválido![/]")
+            print(f"[red]Nick {nick} inválido ou já cadastrado![/]")
 
     while True:
         data_nascimento = Prompt.ask("[blue]Informe sua data de nascimento (DD/MM/AAA)[/]").strip()
