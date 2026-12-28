@@ -62,8 +62,8 @@ def escolha_modo(batalha):
     painel_modos = Panel(f"{lista_modos}", title=f"Modos disponíveis", expand=False, style="cyan")
     print(painel_modos)
 
-    while(True):
-        modo_escolhido = Prompt.ask("[blue]Escolha o modo[/]").capitalize()
+    while True:
+        modo_escolhido = Prompt.ask("[blue]Escolha o modo[/]").capitalize().strip()
         if modo_escolhido in modos:
             return modos[modo_escolhido]()
         print("[red]Opção inválida![/]")
@@ -93,4 +93,49 @@ def status_batalha(turno: int, heroi: Personagem, inimigo: Personagem):
 
     print(heroi_panel)
     print(inimigo_panel)
+
+def login_usuario() -> Jogador:
+    while True:
+        nick = Prompt.ask("Informe o seu nick").strip()
+        dados = buscar_jogador(nick)
+        if dados != None:
+            break
+        print("[red]Usuário não encontrado![/]")
+
+    for i in range(5):
+        senha = Prompt.ask("Informe sua senha", password=True)
+
+        if verificar_senha_criptografada(dados[5], senha):
+            classes = {cls.__name__: cls for cls in Heroi.__subclasses__()}
+            personagem = classes[dados[3]](nome=dados[1])
+
+            return Jogador(nick=dados[1], data_nascimento=dados[2], personagem=personagem, senha=dados[5])
+        print("[red]Senha incorreta![/]")
+
+    return menu_login()
+
+def cadastro_usuario() -> Jogador:
+    dados_usuario = entrada_dados_jogador()
+
+    salvar_jogador(dados_usuario)
+
+    return dados_usuario
     
+def menu_login() -> Jogador:
+    opcoes_login = {
+        "Login": lambda: login_usuario(),
+        "Cadastro": lambda: cadastro_usuario()
+    }
+
+    lista_opcoes_login = "\n".join(opcoes_login.keys())
+
+    painel_opcoes_login = Panel(f"{lista_opcoes_login}", title="Opções de login", expand=False, style="cyan")
+    print(painel_opcoes_login)
+
+    while True:
+        opcao_escolhida = Prompt.ask("[blue]Escolha uma opção[/]").capitalize().strip()
+
+        if opcao_escolhida in opcoes_login.keys():
+            return opcoes_login[opcao_escolhida]()
+
+        print(f"[red]Opção inválida![/]")
