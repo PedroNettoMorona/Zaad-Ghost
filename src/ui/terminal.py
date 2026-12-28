@@ -47,7 +47,6 @@ def entrada_dados_jogador() -> Jogador:
             break
         else:
             print(f"[red]A senha {senha} é inválida![/]")
-    print(senha)
 
     personagem = escolha_personagem()
 
