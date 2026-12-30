@@ -11,3 +11,6 @@ player1 = menu_login()
 battle = Batalha(player1.personagem)
 
 escolha_modo(battle)
+
+if battle.onda > 0:
+    update_recorde_ondas(player1, battle.onda)

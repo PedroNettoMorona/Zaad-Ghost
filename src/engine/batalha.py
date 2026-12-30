@@ -68,6 +68,4 @@ class Batalha:
             if self.heroi.esta_vivo:
                 self.heroi.heal(5)
 
-        print(f"\n[blue]Parabéns você chegou até a onda [green]{self.onda}[/].[/]")
-
-            
+        print(f"\n[blue]Parabéns você chegou até a onda [green]{self.onda}[/].[/]")            

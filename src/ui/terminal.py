@@ -1,4 +1,5 @@
 from rich.panel import Panel
+from rich.table import Table
 from rich import print
 from rich.prompt import Prompt
 from datetime import datetime
@@ -55,7 +56,8 @@ def entrada_dados_jogador() -> Jogador:
 def escolha_modo(batalha):
     modos = {
         "Single battle": lambda: batalha.iniciar_individual(),
-        "Infinity battle": lambda: batalha.iniciar_infinity()
+        "Infinity battle": lambda: batalha.iniciar_infinity(),
+        "Ranking": lambda: mostrar_ranking()
     }
 
     lista_modos = "\n".join(modos.keys())
@@ -93,6 +95,19 @@ def status_batalha(turno: int, heroi: Personagem, inimigo: Personagem):
 
     print(heroi_panel)
     print(inimigo_panel)
+
+def mostrar_ranking():
+    ranking = ranking_ondas()
+
+    ranking_table = Table(title="[bright_yellow]Ranking[/]", style="yellow2", expand=False)
+    ranking_table.add_column("[bright_yellow]Nick[/]", justify="left")
+    ranking_table.add_column("[bright_yellow]Personagem[/]", justify="left")
+    ranking_table.add_column("[bright_yellow]Onda recorde[/]", justify="right")
+
+    for user in ranking:
+        ranking_table.add_row(user[0], user[1], str(user[2]))
+
+    print(ranking_table)
 
 def login_usuario() -> Jogador:
     while True:
